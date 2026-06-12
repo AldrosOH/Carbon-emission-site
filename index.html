@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; connect-src 'self';" />
+  <title>EcoTrace — Track Your Carbon Footprint</title>
+  <meta name="description" content="EcoTrace helps you understand, track, and reduce your personal carbon footprint. Watch your virtual tree grow as you adopt greener habits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="#00e676" stroke-width="1.5"/>
+            <path d="M20 32 C20 32 10 24 10 17 C10 11.5 14.5 7 20 7 C25.5 7 30 11.5 30 17 C30 24 20 32 20 32Z" fill="#00e676" fill-opacity="0.2" stroke="#00e676" stroke-width="1.2"/>
+            <path d="M20 14 L20 28" stroke="#00e676" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M20 19 C20 19 15 16 14 12" stroke="#00e676" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M20 22 C20 22 25 19 26 15" stroke="#00e676" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>EcoTrace</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#impact" class="nav-link">Impact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="auth.html" class="btn-nav-login">Sign In</a>
+        <a href="auth.html?mode=signup" class="btn-nav-signup">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="auth.html">Sign In</a>
+      <a href="auth.html?mode=signup" class="mobile-cta">Get Started Free</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge" id="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Join 10,000+ eco-conscious individuals</span>
+      </div>
+      <h1 class="hero-title" id="hero-title">
+        Your Choices Shape<br/>
+        <span class="gradient-text">The Planet's Future</span>
+      </h1>
+      <p class="hero-subtitle" id="hero-subtitle">
+        Track your carbon footprint across transport, energy, food, and lifestyle. 
+        Watch your virtual tree grow as you make greener choices — one habit at a time.
+      </p>
+      <div class="hero-actions" id="hero-actions">
+        <a href="auth.html?mode=signup" class="btn-primary">
+          <span>Start For Free</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#how-it-works" class="btn-secondary">
+          <span>See How It Works</span>
+        </a>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="4.7">0</span><span class="stat-unit">T</span>
+          <span class="stat-label">Average CO₂/year</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="68">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">Reduction possible</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="12">0</span><span class="stat-unit">K+</span>
+          <span class="stat-label">Trees planted</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" id="hero-visual">
+      <div class="tree-preview-container">
+        <canvas id="hero-tree-canvas"></canvas>
+        <div class="tree-glow"></div>
+        <div class="tree-rings">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+        </div>
+        <div class="floating-badges">
+          <div class="floating-badge badge-transport" data-gsap="float-1">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Transport Tracked</span>
+          </div>
+          <div class="floating-badge badge-energy" data-gsap="float-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#69ff47" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>-34% Energy</span>
+          </div>
+          <div class="floating-badge badge-food" data-gsap="float-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1de9b6" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 6v6l4 2"/></svg>
+            <span>Eco Score: 82</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">What We Track</div>
+        <h2 class="section-title">Every Habit. Every Impact.</h2>
+        <p class="section-subtitle">Comprehensive tracking across all areas of your daily life that affect the planet.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-index="0">
+          <div class="feature-icon icon-transport">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Transport Habits</h3>
+          <p>Track your daily commute — car, bus, metro, bike, or on foot. We calculate precise CO₂ emissions for each mode.</p>
+          <div class="feature-metrics">
+            <span class="metric">Car: 210g CO₂/km</span>
+            <span class="metric">Bus: 89g CO₂/km</span>
+            <span class="metric">Metro: 41g CO₂/km</span>
+          </div>
+        </div>
+        <div class="feature-card" data-index="1">
+          <div class="feature-icon icon-energy">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Electricity Usage</h3>
+          <p>Input your monthly electricity consumption and discover how your energy habits contribute to your carbon footprint.</p>
+          <div class="feature-metrics">
+            <span class="metric">Solar: 0g CO₂/kWh</span>
+            <span class="metric">Grid: 233g CO₂/kWh</span>
+          </div>
+        </div>
+        <div class="feature-card" data-index="2">
+          <div class="feature-icon icon-food">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h3>Food Habits</h3>
+          <p>Diet is one of the largest contributors to your footprint. Track vegetarian, vegan, or omnivore eating patterns.</p>
+          <div class="feature-metrics">
+            <span class="metric">Vegan: 600kg CO₂/yr</span>
+            <span class="metric">Meat: 2000kg CO₂/yr</span>
+          </div>
+        </div>
+        <div class="feature-card" data-index="3">
+          <div class="feature-icon icon-shopping">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h3>Shopping Frequency</h3>
+          <p>Fast fashion and frequent shopping have massive hidden environmental costs. Log your purchases to understand impact.</p>
+          <div class="feature-metrics">
+            <span class="metric">Weekly: ~1000kg CO₂/yr</span>
+            <span class="metric">Rarely: ~50kg CO₂/yr</span>
+          </div>
+        </div>
+        <div class="feature-card" data-index="4">
+          <div class="feature-icon icon-water">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <h3>Water Consumption</h3>
+          <p>Track your daily water usage — showers, laundry, dishes — and discover how conservation helps reduce emissions.</p>
+          <div class="feature-metrics">
+            <span class="metric">Average: 150L/day</span>
+          </div>
+        </div>
+        <div class="feature-card feature-card-highlight" data-index="5">
+          <div class="feature-icon icon-tree">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 8C8 10 5.9 16.17 3.82 19.34A5 5 0 0 0 8 22h8a5 5 0 0 0 4.18-7.66C18.75 12 21 9 20 4"/><path d="M12 22V12"/></svg>
+          </div>
+          <h3>Your Virtual Tree 🌳</h3>
+          <p>Watch your 3D tree evolve — from a tiny seedling to a majestic oak — as your eco-score improves. It's your living environmental legacy.</p>
+          <div class="feature-metrics">
+            <span class="metric highlight-metric">Seedling → Sapling → Oak</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-tag">Process</div>
+        <h2 class="section-title">Simple. Powerful. Impactful.</h2>
+        <p class="section-subtitle">Three steps to start your sustainability journey today.</p>
+      </div>
+      <div class="steps-container">
+        <div class="step-item" data-step="1">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Create Your Profile</h3>
+            <p>Sign up in seconds. Set up your location, lifestyle baseline, and sustainability goals. Your data is always private and secure.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-mockup mockup-signup">
+              <div class="mockup-header">
+                <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              </div>
+              <div class="mockup-content">
+                <div class="mockup-field"></div>
+                <div class="mockup-field"></div>
+                <div class="mockup-btn"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" data-step="2">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>Log Your Habits</h3>
+            <p>Fill in your daily habits — how you commute, what you eat, how much energy you consume. Takes under 2 minutes.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-mockup mockup-form">
+              <div class="mockup-header">
+                <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              </div>
+              <div class="mockup-content">
+                <div class="mockup-row">
+                  <div class="mockup-label"></div>
+                  <div class="mockup-select"></div>
+                </div>
+                <div class="mockup-row">
+                  <div class="mockup-label"></div>
+                  <div class="mockup-slider"></div>
+                </div>
+                <div class="mockup-progress"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" data-step="3">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Watch Your Tree Grow</h3>
+            <p>Get your eco-score, view your 3D tree, and receive personalized tips to improve. Track progress over time.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-mockup mockup-tree">
+              <div class="mockup-header">
+                <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              </div>
+              <div class="mockup-content">
+                <div class="mockup-tree-icon">🌳</div>
+                <div class="mockup-score">Eco Score: 78</div>
+                <div class="mockup-bar">
+                  <div class="mockup-bar-fill" style="width: 78%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Section -->
+  <section class="impact" id="impact">
+    <div class="section-container">
+      <div class="impact-content">
+        <div class="impact-text">
+          <div class="section-tag">Global Impact</div>
+          <h2 class="section-title">Small Changes, <span class="gradient-text">Massive Impact</span></h2>
+          <p>If every person reduced their carbon footprint by just 20%, we'd cut global emissions by 1.5 billion tonnes annually. That's the equivalent of taking 300 million cars off the road.</p>
+          <div class="impact-stats">
+            <div class="impact-stat">
+              <div class="impact-num">1.5B</div>
+              <div class="impact-label">Tonnes CO₂ saved annually</div>
+            </div>
+            <div class="impact-stat">
+              <div class="impact-num">2050</div>
+              <div class="impact-label">Net-zero target we can hit</div>
+            </div>
+          </div>
+          <a href="auth.html?mode=signup" class="btn-primary">Join the Movement</a>
+        </div>
+        <div class="impact-visual">
+          <div class="globe-container">
+            <div class="globe-rings">
+              <div class="globe-ring gr-1"></div>
+              <div class="globe-ring gr-2"></div>
+              <div class="globe-ring gr-3"></div>
+            </div>
+            <div class="globe-core">
+              <span class="globe-emoji">🌍</span>
+            </div>
+            <div class="orbit-items">
+              <div class="orbit-item oi-1">🌿</div>
+              <div class="orbit-item oi-2">☀️</div>
+              <div class="orbit-item oi-3">💧</div>
+              <div class="orbit-item oi-4">🚲</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="section-container">
+      <div class="cta-card">
+        <div class="cta-glow"></div>
+        <h2>Ready to Plant Your Tree?</h2>
+        <p>Join thousands of eco-warriors tracking their impact and making the world greener, one habit at a time.</p>
+        <a href="auth.html?mode=signup" class="btn-primary btn-large">
+          <span>Create Free Account</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p class="cta-note">No credit card required · Free forever</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="19" stroke="#00e676" stroke-width="1.5"/>
+              <path d="M20 32 C20 32 10 24 10 17 C10 11.5 14.5 7 20 7 C25.5 7 30 11.5 30 17 C30 24 20 32 20 32Z" fill="#00e676" fill-opacity="0.2" stroke="#00e676" stroke-width="1.2"/>
+              <path d="M20 14 L20 28" stroke="#00e676" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>EcoTrace</span>
+        </a>
+        <p>Empowering individuals to understand and reduce their environmental impact.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="auth.html">Sign In</a>
+          <a href="auth.html?mode=signup">Sign Up</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EcoTrace. Built for a greener tomorrow. 🌱</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/hero-tree.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

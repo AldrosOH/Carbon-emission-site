@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:;" />
+  <title>EcoTrace — My Dashboard</title>
+  <meta name="description" content="Track your carbon footprint, view your eco-score, and watch your virtual tree grow on your personal EcoTrace dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon logo-sm">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="#00e676" stroke-width="1.5"/>
+            <path d="M20 32 C20 32 10 24 10 17 C10 11.5 14.5 7 20 7 C25.5 7 30 11.5 30 17 C30 24 20 32 20 32Z" fill="#00e676" fill-opacity="0.2" stroke="#00e676" stroke-width="1.2"/>
+            <path d="M20 14 L20 28" stroke="#00e676" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M20 19 C20 19 15 16 14 12" stroke="#00e676" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M20 22 C20 22 25 19 26 15" stroke="#00e676" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>EcoTrace</span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-item active" data-section="overview" id="nav-overview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Overview</span>
+      </a>
+      <a href="#" class="sidebar-item" data-section="calculator" id="nav-calculator">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/></svg>
+        <span>Calculator</span>
+        <span class="sidebar-badge" id="calc-badge">!</span>
+      </a>
+      <a href="#" class="sidebar-item" data-section="tree" id="nav-tree">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8C8 10 5.9 16.17 3.82 19.34A5 5 0 0 0 8 22h8a5 5 0 0 0 4.18-7.66C18.75 12 21 9 20 4"/><path d="M12 22V12"/></svg>
+        <span>My Tree</span>
+      </a>
+      <a href="#" class="sidebar-item" data-section="history" id="nav-history">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>History</span>
+      </a>
+      <a href="#" class="sidebar-item" data-section="tips" id="nav-tips">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17H8v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/></svg>
+        <span>Tips</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebar-user">
+        <div class="user-avatar" id="user-avatar-sidebar">A</div>
+        <div class="user-details">
+          <span class="user-name" id="user-name-sidebar">Loading...</span>
+          <span class="user-score-label">Eco Score: <span id="user-score-sidebar">--</span></span>
+        </div>
+      </div>
+      <button class="logout-btn" id="logout-btn" aria-label="Sign out">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon logo-sm">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" stroke="#00e676" stroke-width="1.5"/>
+          <path d="M20 32 C20 32 10 24 10 17 C10 11.5 14.5 7 20 7 C25.5 7 30 11.5 30 17 C30 24 20 32 20 32Z" fill="#00e676" fill-opacity="0.2" stroke="#00e676" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <span>EcoTrace</span>
+    </a>
+    <div class="user-avatar-sm" id="mobile-avatar">A</div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-main" id="dashboard-main">
+
+    <!-- ===== OVERVIEW SECTION ===== -->
+    <section class="dash-section" id="section-overview">
+      <div class="section-top">
+        <div>
+          <h1 class="dash-title">Welcome back, <span id="welcome-name">Eco Warrior</span> 👋</h1>
+          <p class="dash-subtitle">Here's your environmental impact snapshot for today.</p>
+        </div>
+        <div class="date-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span id="today-date">Today</span>
+        </div>
+      </div>
+
+      <!-- Score Cards Row -->
+      <div class="score-cards">
+        <div class="score-card score-main" id="main-score-card">
+          <div class="score-card-glow"></div>
+          <div class="score-label">Eco Score</div>
+          <div class="score-circle" id="score-circle">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="50" />
+              <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50" />
+            </svg>
+            <div class="score-number" id="eco-score-display">--</div>
+          </div>
+          <div class="score-grade" id="score-grade">Not calculated</div>
+          <div class="score-hint">Higher = Greener 🌿</div>
+        </div>
+        <div class="metric-cards">
+          <div class="metric-card" id="card-transport">
+            <div class="metric-icon mi-transport">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div class="metric-info">
+              <span class="metric-name">Transport</span>
+              <span class="metric-value" id="metric-transport">-- kg CO₂/yr</span>
+            </div>
+            <div class="metric-bar-wrap"><div class="metric-bar" id="bar-transport"></div></div>
+          </div>
+          <div class="metric-card" id="card-energy">
+            <div class="metric-icon mi-energy">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="metric-info">
+              <span class="metric-name">Energy</span>
+              <span class="metric-value" id="metric-energy">-- kg CO₂/yr</span>
+            </div>
+            <div class="metric-bar-wrap"><div class="metric-bar" id="bar-energy"></div></div>
+          </div>
+          <div class="metric-card" id="card-food">
+            <div class="metric-icon mi-food">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <div class="metric-info">
+              <span class="metric-name">Food</span>
+              <span class="metric-value" id="metric-food">-- kg CO₂/yr</span>
+            </div>
+            <div class="metric-bar-wrap"><div class="metric-bar" id="bar-food"></div></div>
+          </div>
+          <div class="metric-card" id="card-shopping">
+            <div class="metric-icon mi-shopping">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div class="metric-info">
+              <span class="metric-name">Shopping</span>
+              <span class="metric-value" id="metric-shopping">-- kg CO₂/yr</span>
+            </div>
+            <div class="metric-bar-wrap"><div class="metric-bar" id="bar-shopping"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tree Preview + Total Emissions -->
+      <div class="overview-lower">
+        <div class="mini-tree-card" id="mini-tree-card">
+          <div class="mini-tree-header">
+            <h3>Your Tree</h3>
+            <span class="tree-stage-label" id="tree-stage-overview">🌱 Seedling</span>
+          </div>
+          <canvas id="mini-tree-canvas" width="200" height="200"></canvas>
+          <div class="mini-tree-progress">
+            <div class="progress-track">
+              <div class="progress-fill" id="mini-tree-progress"></div>
+            </div>
+            <span id="mini-progress-label">0% to next stage</span>
+          </div>
+          <button class="btn-view-tree" id="btn-view-tree">View Full Tree →</button>
+        </div>
+
+        <div class="emissions-card">
+          <h3>Total Annual Emissions</h3>
+          <div class="total-emissions" id="total-emissions-display">
+            <span class="emissions-num" id="total-co2-num">0</span>
+            <span class="emissions-unit">kg CO₂/year</span>
+          </div>
+          <div class="emissions-context">
+            <div class="context-item">
+              <div class="context-bar-wrap">
+                <div class="context-label">Your footprint</div>
+                <div class="context-bar-track">
+                  <div class="context-bar-fill your-bar" id="your-bar"></div>
+                </div>
+                <span id="your-bar-val">0 kg</span>
+              </div>
+            </div>
+            <div class="context-item">
+              <div class="context-bar-wrap">
+                <div class="context-label">India avg (1,900 kg)</div>
+                <div class="context-bar-track">
+                  <div class="context-bar-fill india-bar" style="width: 19%"></div>
+                </div>
+                <span>1,900 kg</span>
+              </div>
+            </div>
+            <div class="context-item">
+              <div class="context-bar-wrap">
+                <div class="context-label">World avg (4,700 kg)</div>
+                <div class="context-bar-track">
+                  <div class="context-bar-fill world-bar" style="width: 47%"></div>
+                </div>
+                <span>4,700 kg</span>
+              </div>
+            </div>
+          </div>
+          <div class="no-data-msg" id="no-data-msg">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/></svg>
+            <p>No data yet! <br/><button type="button" class="link-btn" id="go-calculator">Complete the calculator</button> to see your footprint.</p>
+          </div>
+        </div>
+
+        <div class="tips-quick-card" id="tips-quick-card">
+          <h3>Quick Tips 💡</h3>
+          <div class="quick-tips-list" id="quick-tips-list">
+            <div class="quick-tip">Loading personalized tips...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALCULATOR SECTION ===== -->
+    <section class="dash-section hidden" id="section-calculator">
+      <div class="section-top">
+        <div>
+          <h1 class="dash-title">Carbon Calculator</h1>
+          <p class="dash-subtitle">Fill in your habits to calculate your personal carbon footprint.</p>
+        </div>
+        <div class="calc-progress-indicator">
+          <span id="calc-step-label">Step 1 of 5</span>
+          <div class="step-dots" id="step-dots">
+            <div class="step-dot active" data-step="0"></div>
+            <div class="step-dot" data-step="1"></div>
+            <div class="step-dot" data-step="2"></div>
+            <div class="step-dot" data-step="3"></div>
+            <div class="step-dot" data-step="4"></div>
+          </div>
+        </div>
+      </div>
+
+      <form id="carbon-calculator-form" novalidate>
+        <!-- Step 1: Transport -->
+        <div class="calc-step" id="calc-step-0" data-step-title="Transport Habits">
+          <div class="step-card">
+            <div class="step-card-header">
+              <div class="step-icon">🚗</div>
+              <div>
+                <h2>Transport Habits</h2>
+                <p>How do you get around on a typical week?</p>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Primary mode of transport</label>
+              <div class="transport-grid" id="transport-mode-grid">
+                <button type="button" class="transport-btn" data-value="car" id="t-car">
+                  <div class="transport-icon">🚗</div>
+                  <span>Car</span>
+                  <small>210g CO₂/km</small>
+                </button>
+                <button type="button" class="transport-btn" data-value="bus" id="t-bus">
+                  <div class="transport-icon">🚌</div>
+                  <span>Bus</span>
+                  <small>89g CO₂/km</small>
+                </button>
+                <button type="button" class="transport-btn" data-value="metro" id="t-metro">
+                  <div class="transport-icon">🚇</div>
+                  <span>Metro</span>
+                  <small>41g CO₂/km</small>
+                </button>
+                <button type="button" class="transport-btn" data-value="bike" id="t-bike">
+                  <div class="transport-icon">🚲</div>
+                  <span>Bike</span>
+                  <small>0g CO₂/km</small>
+                </button>
+                <button type="button" class="transport-btn" data-value="walk" id="t-walk">
+                  <div class="transport-icon">🚶</div>
+                  <span>Walk</span>
+                  <small>0g CO₂/km</small>
+                </button>
+                <button type="button" class="transport-btn" data-value="motorbike" id="t-motorbike">
+                  <div class="transport-icon">🏍️</div>
+                  <span>Motorbike</span>
+                  <small>103g CO₂/km</small>
+                </button>
+              </div>
+              <span class="field-error" id="transport-mode-error"></span>
+            </div>
+
+            <div class="question-group" id="km-group">
+              <label class="q-label" for="km-per-week">Weekly distance <span class="q-unit" id="km-unit">(km/week)</span></label>
+              <div class="slider-container">
+                <input type="range" id="km-per-week" name="kmPerWeek" min="0" max="500" value="50" step="5" class="eco-slider" />
+                <div class="slider-labels">
+                  <span>0</span>
+                  <span class="slider-value" id="km-value">50 km</span>
+                  <span>500</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label" for="flights-per-year">Flights per year (round trips)</label>
+              <div class="slider-container">
+                <input type="range" id="flights-per-year" name="flightsPerYear" min="0" max="20" value="1" step="1" class="eco-slider" />
+                <div class="slider-labels">
+                  <span>0</span>
+                  <span class="slider-value" id="flights-value">1 flight</span>
+                  <span>20</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Flight type (if you fly)</label>
+              <div class="option-pills" id="flight-type-pills">
+                <button type="button" class="pill-btn active" data-value="short" id="ft-short">Short haul (&lt;3h)</button>
+                <button type="button" class="pill-btn" data-value="long" id="ft-long">Long haul (&gt;3h)</button>
+                <button type="button" class="pill-btn" data-value="both" id="ft-both">Both</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Energy -->
+        <div class="calc-step hidden" id="calc-step-1" data-step-title="Energy Usage">
+          <div class="step-card">
+            <div class="step-card-header">
+              <div class="step-icon">⚡</div>
+              <div>
+                <h2>Energy Usage</h2>
+                <p>Tell us about your home energy consumption.</p>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label" for="electricity-kwh">Monthly electricity usage (kWh)</label>
+              <div class="slider-container">
+                <input type="range" id="electricity-kwh" name="electricityKwh" min="0" max="1000" value="150" step="10" class="eco-slider" />
+                <div class="slider-labels">
+                  <span>0</span>
+                  <span class="slider-value" id="electricity-value">150 kWh</span>
+                  <span>1000</span>
+                </div>
+              </div>
+              <p class="q-hint">Average Indian household: ~90–150 kWh/month</p>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Energy source</label>
+              <div class="option-pills" id="energy-source-pills">
+                <button type="button" class="pill-btn" data-value="grid" id="es-grid">Grid (Coal/Gas)</button>
+                <button type="button" class="pill-btn active" data-value="mixed" id="es-mixed">Mixed Grid</button>
+                <button type="button" class="pill-btn" data-value="solar" id="es-solar">Solar / Renewable</button>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label" for="lpg-cylinders">LPG/Gas cylinders per month</label>
+              <div class="slider-container">
+                <input type="range" id="lpg-cylinders" name="lpgCylinders" min="0" max="6" value="1" step="0.5" class="eco-slider" />
+                <div class="slider-labels">
+                  <span>0</span>
+                  <span class="slider-value" id="lpg-value">1 cylinder</span>
+                  <span>6</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Home type</label>
+              <div class="option-pills" id="home-type-pills">
+                <button type="button" class="pill-btn active" data-value="apartment" id="ht-apartment">Apartment</button>
+                <button type="button" class="pill-btn" data-value="house" id="ht-house">House</button>
+                <button type="button" class="pill-btn" data-value="villa" id="ht-villa">Villa / Large</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Food -->
+        <div class="calc-step hidden" id="calc-step-2" data-step-title="Food Habits">
+          <div class="step-card">
+            <div class="step-card-header">
+              <div class="step-icon">🥗</div>
+              <div>
+                <h2>Food Habits</h2>
+                <p>Diet is one of the biggest factors in your carbon footprint.</p>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Dietary preference</label>
+              <div class="diet-grid" id="diet-grid">
+                <button type="button" class="diet-btn" data-value="vegan" id="d-vegan">
+                  <div class="diet-icon">🥦</div>
+                  <span>Vegan</span>
+                  <small>~600 kg CO₂/yr</small>
+                </button>
+                <button type="button" class="diet-btn" data-value="vegetarian" id="d-veg">
+                  <div class="diet-icon">🥗</div>
+                  <span>Vegetarian</span>
+                  <small>~1,000 kg CO₂/yr</small>
+                </button>
+                <button type="button" class="diet-btn" data-value="pescatarian" id="d-pesc">
+                  <div class="diet-icon">🐟</div>
+                  <span>Pescatarian</span>
+                  <small>~1,300 kg CO₂/yr</small>
+                </button>
+                <button type="button" class="diet-btn" data-value="mixed" id="d-mixed">
+                  <div class="diet-icon">🍗</div>
+                  <span>Mixed Diet</span>
+                  <small>~1,500 kg CO₂/yr</small>
+                </button>
+                <button type="button" class="diet-btn" data-value="heavy-meat" id="d-heavy">
+                  <div class="diet-icon">🥩</div>
+                  <span>Heavy Meat</span>
+                  <small>~2,500 kg CO₂/yr</small>
+                </button>
+              </div>
+              <span class="field-error" id="diet-error"></span>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Local food consumption</label>
+              <div class="option-pills" id="local-food-pills">
+                <button type="button" class="pill-btn active" data-value="sometimes" id="lf-sometimes">Sometimes</button>
+                <button type="button" class="pill-btn" data-value="mostly" id="lf-mostly">Mostly Local</button>
+                <button type="button" class="pill-btn" data-value="rarely" id="lf-rarely">Rarely Local</button>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label" for="food-waste">Weekly food waste level</label>
+              <div class="option-pills" id="food-waste-pills">
+                <button type="button" class="pill-btn" data-value="none" id="fw-none">Minimal</button>
+                <button type="button" class="pill-btn active" data-value="moderate" id="fw-moderate">Moderate</button>
+                <button type="button" class="pill-btn" data-value="high" id="fw-high">High</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Shopping & Lifestyle -->
+        <div class="calc-step hidden" id="calc-step-3" data-step-title="Shopping & Lifestyle">
+          <div class="step-card">
+            <div class="step-card-header">
+              <div class="step-icon">🛍️</div>
+              <div>
+                <h2>Shopping & Lifestyle</h2>
+                <p>Consumption habits significantly impact your environmental footprint.</p>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Clothes shopping frequency</label>
+              <div class="option-pills" id="clothes-shopping-pills">
+                <button type="button" class="pill-btn" data-value="weekly" id="cs-weekly">Weekly</button>
+                <button type="button" class="pill-btn active" data-value="monthly" id="cs-monthly">Monthly</button>
+                <button type="button" class="pill-btn" data-value="quarterly" id="cs-quarterly">Quarterly</button>
+                <button type="button" class="pill-btn" data-value="rarely" id="cs-rarely">Rarely</button>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Electronics & gadgets purchases per year</label>
+              <div class="slider-container">
+                <input type="range" id="electronics-per-year" name="electronicsPerYear" min="0" max="10" value="2" step="1" class="eco-slider" />
+                <div class="slider-labels">
+                  <span>0</span>
+                  <span class="slider-value" id="electronics-value">2 items</span>
+                  <span>10</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Online shopping (deliveries/month)</label>
+              <div class="slider-container">
+                <input type="range" id="online-shopping" name="onlineShopping" min="0" max="30" value="4" step="1" class="eco-slider" />
+                <div class="slider-labels">
+                  <span>0</span>
+                  <span class="slider-value" id="online-shopping-value">4 deliveries</span>
+                  <span>30</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Waste recycling habits</label>
+              <div class="option-pills" id="recycling-pills">
+                <button type="button" class="pill-btn" data-value="always" id="rec-always">Always</button>
+                <button type="button" class="pill-btn active" data-value="sometimes" id="rec-sometimes">Sometimes</button>
+                <button type="button" class="pill-btn" data-value="never" id="rec-never">Never</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5: Water & Misc -->
+        <div class="calc-step hidden" id="calc-step-4" data-step-title="Water & Other">
+          <div class="step-card">
+            <div class="step-card-header">
+              <div class="step-icon">💧</div>
+              <div>
+                <h2>Water & Other Habits</h2>
+                <p>Final touches to get your precise eco-score.</p>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Daily shower duration</label>
+              <div class="option-pills" id="shower-pills">
+                <button type="button" class="pill-btn" data-value="short" id="sh-short">Short (&lt;5 min)</button>
+                <button type="button" class="pill-btn active" data-value="medium" id="sh-medium">Medium (5-15 min)</button>
+                <button type="button" class="pill-btn" data-value="long" id="sh-long">Long (&gt;15 min)</button>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Streaming & screen time per day</label>
+              <div class="slider-container">
+                <input type="range" id="screen-time" name="screenTime" min="0" max="12" value="3" step="0.5" class="eco-slider" />
+                <div class="slider-labels">
+                  <span>0h</span>
+                  <span class="slider-value" id="screen-time-value">3 hours</span>
+                  <span>12h</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-group">
+              <label class="q-label">Do you use renewable energy or take any eco actions?</label>
+              <div class="checkbox-multi" id="eco-actions">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="ecoAction" value="solar" id="ea-solar" />
+                  <span class="checkmark"></span>
+                  Solar panels / green energy subscription
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="ecoAction" value="ev" id="ea-ev" />
+                  <span class="checkmark"></span>
+                  Drive an electric vehicle
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="ecoAction" value="compost" id="ea-compost" />
+                  <span class="checkmark"></span>
+                  Composting food waste
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="ecoAction" value="garden" id="ea-garden" />
+                  <span class="checkmark"></span>
+                  Home garden / grow own food
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Navigation -->
+        <div class="calc-nav">
+          <button type="button" class="btn-calc-prev hidden" id="calc-prev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+            Previous
+          </button>
+          <div class="calc-live-preview" id="calc-live-preview">
+            <span>Estimated: </span>
+            <span id="live-co2">0 kg CO₂/yr</span>
+          </div>
+          <button type="button" class="btn-calc-next" id="calc-next">
+            Next Step
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button type="submit" class="btn-submit btn-calc-submit hidden" id="calc-submit">
+            <span id="calc-submit-text">Calculate My Footprint 🌱</span>
+            <div class="btn-spinner" id="calc-spinner" hidden></div>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== TREE SECTION ===== -->
+    <section class="dash-section hidden" id="section-tree">
+      <div class="section-top">
+        <div>
+          <h1 class="dash-title">My Virtual Tree</h1>
+          <p class="dash-subtitle">Your living eco-legacy — growing with every green choice.</p>
+        </div>
+        <div class="tree-stage-badge" id="tree-stage-badge">
+          <span id="tree-stage-text">🌱 Seedling</span>
+        </div>
+      </div>
+
+      <div class="tree-section-layout">
+        <div class="tree-3d-container">
+          <canvas id="main-tree-canvas"></canvas>
+          <div class="tree-canvas-overlay">
+            <div class="tree-label" id="tree-label">
+              <span id="tree-score-display">Eco Score: --</span>
+            </div>
+          </div>
+          <div class="tree-controls">
+            <button class="tree-ctrl-btn" id="tree-reset-cam" title="Reset View">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button class="tree-ctrl-btn" id="tree-auto-rotate" title="Toggle Rotation">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="tree-info-panel">
+          <div class="tree-stages-list">
+            <h3>Growth Journey</h3>
+            <div class="stage-item" id="stage-seedling">
+              <div class="stage-icon">🌱</div>
+              <div class="stage-info">
+                <strong>Seedling</strong>
+                <span>Score 0–20</span>
+              </div>
+              <div class="stage-status" id="status-seedling"></div>
+            </div>
+            <div class="stage-connector"></div>
+            <div class="stage-item" id="stage-sprout">
+              <div class="stage-icon">🌿</div>
+              <div class="stage-info">
+                <strong>Sprout</strong>
+                <span>Score 21–40</span>
+              </div>
+              <div class="stage-status" id="status-sprout"></div>
+            </div>
+            <div class="stage-connector"></div>
+            <div class="stage-item" id="stage-sapling">
+              <div class="stage-icon">🌳</div>
+              <div class="stage-info">
+                <strong>Young Tree</strong>
+                <span>Score 41–60</span>
+              </div>
+              <div class="stage-status" id="status-sapling"></div>
+            </div>
+            <div class="stage-connector"></div>
+            <div class="stage-item" id="stage-mature">
+              <div class="stage-icon">🌲</div>
+              <div class="stage-info">
+                <strong>Mature Tree</strong>
+                <span>Score 61–80</span>
+              </div>
+              <div class="stage-status" id="status-mature"></div>
+            </div>
+            <div class="stage-connector"></div>
+            <div class="stage-item" id="stage-ancient">
+              <div class="stage-icon">🏔️🌳</div>
+              <div class="stage-info">
+                <strong>Ancient Oak</strong>
+                <span>Score 81–100</span>
+              </div>
+              <div class="stage-status" id="status-ancient"></div>
+            </div>
+          </div>
+
+          <div class="tree-fun-facts">
+            <h3>Did You Know? 🌍</h3>
+            <div class="fun-fact" id="fun-fact-display">
+              A mature oak tree absorbs ~22 kg of CO₂ per year and produces enough oxygen for two people.
+            </div>
+            <button class="btn-secondary btn-sm" id="next-fact">Next Fact →</button>
+          </div>
+
+          <div class="share-tree-card">
+            <h3>Share Your Progress</h3>
+            <p>Inspire others by sharing your eco-journey</p>
+            <button class="btn-primary btn-sm" id="share-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share Tree
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HISTORY SECTION ===== -->
+    <section class="dash-section hidden" id="section-history">
+      <div class="section-top">
+        <div>
+          <h1 class="dash-title">My History</h1>
+          <p class="dash-subtitle">Track your progress and see how your footprint changes over time.</p>
+        </div>
+      </div>
+
+      <div class="history-layout">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Eco Score Over Time</h3>
+            <div class="chart-filters">
+              <button class="chart-filter active" data-filter="all">All</button>
+              <button class="chart-filter" data-filter="month">Month</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="history-chart" width="700" height="300"></canvas>
+            <div class="no-history-msg" id="no-history-msg">
+              <span>📊</span>
+              <p>Complete the calculator once to start tracking your progress!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="history-log">
+          <h3>Calculation Log</h3>
+          <div id="history-list" class="history-list">
+            <div class="no-history-item">No calculations yet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIPS SECTION ===== -->
+    <section class="dash-section hidden" id="section-tips">
+      <div class="section-top">
+        <div>
+          <h1 class="dash-title">Eco Tips & Actions</h1>
+          <p class="dash-subtitle">Personalized advice to help you shrink your footprint and grow your tree.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="tips-grid">
+        <!-- Tips inserted by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Result Modal -->
+  <div class="modal-overlay hidden" id="result-modal">
+    <div class="modal-card" id="result-modal-card">
+      <div class="modal-close-btn" id="modal-close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+      <div class="modal-content">
+        <div class="modal-tree-anim" id="modal-tree-anim">🌱</div>
+        <h2 id="modal-title">Your Results Are In!</h2>
+        <div class="modal-score-display">
+          <div class="modal-score-num" id="modal-score-num">0</div>
+          <div class="modal-score-label">Eco Score</div>
+        </div>
+        <div class="modal-emissions">
+          <span>Total: </span>
+          <strong id="modal-total-co2">0 kg CO₂/yr</strong>
+        </div>
+        <p id="modal-message">Great start! Keep tracking to grow your tree.</p>
+        <div class="modal-actions">
+          <button class="btn-primary" id="modal-view-tree">View My Tree 🌳</button>
+          <button class="btn-secondary" id="modal-ok">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal-overlay hidden" id="share-modal">
+    <div class="modal-card share-modal-card">
+      <div class="modal-close-btn" id="share-modal-close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+      <h2>Share Your Eco Progress</h2>
+      <div class="share-card-preview" id="share-card-preview">
+        <div class="share-card-content">
+          <div class="share-logo">🌿 EcoTrace</div>
+          <div class="share-tree-emoji" id="share-tree-emoji">🌱</div>
+          <div class="share-score-text">Eco Score: <span id="share-score-val">--</span>/100</div>
+          <div class="share-name-text">— <span id="share-name-val">Eco Warrior</span></div>
+        </div>
+      </div>
+      <div class="share-actions">
+        <button class="btn-primary" id="copy-share-text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Text
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/tree3d.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
